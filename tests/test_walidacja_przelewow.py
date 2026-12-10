@@ -4,10 +4,10 @@ from src.manager import Manager
 from src.models import Parameters
 
 
-def test_bez_limitow_wszystko_poprawne():
+def test_bez_limitow_blad():
     manager = Manager(Parameters())
-    manager.transfers[0].amount_pln = 1000000.0
-    assert manager.validate_transfers() == []
+    with pytest.raises(ValueError):
+        manager.validate_transfers()
 
 
 def test_przelewy_poza_limitami():
