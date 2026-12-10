@@ -9,6 +9,8 @@ class Manager:
         self.tenants = {}
         self.transfers = []
         self.bills = []
+        self.min_przelew = None
+        self.max_przelew = None
        
         self.load_data()
 
@@ -112,3 +114,18 @@ class Manager:
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
         return any([bill for bill in self.bills if bill.apartment == apartment_key and bill.settlement_year == year and bill.settlement_month == month])
+
+    def set_transfer_limits(self, min_amount, max_amount):
+        if min_amount > max_amount:
+            raise ValueError("min wieksze od max")
+        self.min_przelew = min_amount
+        self.max_przelew = max_amount
+
+    def validate_transfers(self):
+        if self.min_przelew is None or self.max_przelew is None:
+            raise ValueError("nie ustawiono limitow")
+        bledne = []
+        for przelew in self.transfers:
+            if przelew.amount_pln < self.min_przelew or przelew.amount_pln > self.max_przelew:
+                bledne.append(przelew)
+        return bledne
